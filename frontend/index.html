@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTag Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item active" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button id="apiTestBtn" class="api-test-btn">API Test</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content fade-in">
+
+            <h2>Dashboard Summary</h2>
+
+            <div class="stats">
+                <div class="card hover-zoom"><h3>120</h3><p>Total Verifications</p></div>
+                <div class="card hover-zoom"><h3>110</h3><p>Success</p></div>
+                <div class="card hover-zoom"><h3>10</h3><p>Failures</p></div>
+                <div class="card hover-zoom"><h3>18</h3><p>Active Pharmacists</p></div>
+            </div>
+
+            <h2 style="margin-top:40px;">Fraud & Risk Analytics</h2>
+
+            <div class="stats">
+                <div class="fraud-card">
+                    <h3>3</h3>
+                    <p>Suspicious Attempts Today</p>
+                </div>
+                <div class="fraud-card">
+                    <h3>1</h3>
+                    <p>Blocked Pharmacists</p>
+                </div>
+                <div class="fraud-card">
+                    <h3>2</h3>
+                    <p>High-risk Drugs</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top:40px;">Verification Overview</h2>
+            <canvas id="verificationChart"></canvas>
+
+            <h2 style="margin-top:40px;">Weekly Verification Trends</h2>
+            <canvas id="dailyChart"></canvas>
+
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="notifyPanel" class="notify-panel">
+        <h4>Notifications</h4>
+        <ul>
+            <li>No new notifications</li>
+        </ul>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Floating API response panel -->
+    <div id="apiResponsePanel" style="position:fixed;right:20px;bottom:20px;width:360px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12);padding:12px;z-index:9999;display:none;font-family:monospace;white-space:pre-wrap;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>API Response</strong>
+            <button id="closeApiPanel" style="background:none;border:none;cursor:pointer;font-size:16px;">✕</button>
+        </div>
+        <div id="apiResponseContent">No data</div>
+    </div>
+</body>
+</html>

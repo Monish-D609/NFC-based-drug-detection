@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Logs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item active" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <!-- <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a> -->
+        <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content fade-in">
+
+            <h2>Verification Logs</h2>
+
+            <input type="text" id="logsSearch" class="search-box" placeholder="Search in logs...">
+
+            <div class="filter-chips" id="logsFilter">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="success">Success</button>
+                <button class="filter-chip" data-filter="failed">Failed</button>
+                <button class="filter-chip" data-filter="suspicious">Suspicious</button>
+            </div>
+
+            <table id="logsTable">
+                <tr>
+                    <th>Token ID</th>
+                    <th>Drug ID</th>
+                    <th>Pharmacist</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+
+                <tr onclick="openModal('TX1001', 'Drug: LEV500\nPharmacist: PHA001\nStatus: Success\nTime: 11:10 AM')">
+                    <td>TX1001</td>
+                    <td>LEV500</td>
+                    <td>PHA001</td>
+                    <td class="status-success">Success</td>
+                    <td>11:10 AM</td>
+                </tr>
+
+                <tr onclick="openModal('TX1002', 'Drug: LEV500\nPharmacist: PHA004\nStatus: Failed\nTime: 11:12 AM')">
+                    <td>TX1002</td>
+                    <td>LEV500</td>
+                    <td>PHA004</td>
+                    <td class="status-failed">Failed</td>
+                    <td>11:12 AM</td>
+                </tr>
+
+                <tr onclick="openModal('TX1003', 'Drug: DO650\nPharmacist: PHA012\nStatus: Suspicious\nTime: 11:20 AM')">
+                    <td>TX1003</td>
+                    <td>DO650</td>
+                    <td>PHA012</td>
+                    <td class="status-suspicious">Suspicious</td>
+                    <td>11:20 AM</td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+    <div id="notifyPanel" class="notify-panel">
+        <h4>Notifications</h4>
+        <ul><li>No new notifications</li></ul>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

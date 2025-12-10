@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "NFC-Simulated Drug Authentication System",
+    "description": "Postman collection for testing the NFC-Simulated Drug Authentication System API.",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Create NFC-Simulated Tag",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"batchId\": \"string\", \"expiry\": \"YYYY-MM-DD\"}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/createTag",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "createTag"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Request Challenge",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/getChallenge/:utid",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "getChallenge",
+            ":utid"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Challenge Response",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"utid\": \"string\", \"response\": \"string\"}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/verifyTag",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "verifyTag"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

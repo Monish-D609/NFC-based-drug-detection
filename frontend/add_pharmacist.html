@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Pharmacist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item active" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content fade-in">
+
+            <h2>Add Pharmacist</h2>
+
+            <form class="drug-form">
+                <label>Full Name:</label>
+                <input type="text" id="pharmName">
+
+                <label>Pharmacist ID:</label>
+                <input type="text" id="pharmID">
+
+                <label>Phone Number:</label>
+                <input type="text" id="pharmPhone">
+
+                <label>Status:</label>
+                <select id="pharmStatus">
+                    <option value="Active">Active</option>
+                    <option value="Blocked">Blocked</option>
+                </select>
+
+                <button type="button" id="submitPharmacist" class="submit-btn">Add Pharmacist</button>
+                <p id="pharmMessage" class="success-msg"></p>
+            </form>
+
+        </div>
+    </div>
+
+    <div id="notifyPanel" class="notify-panel"><h4>Notifications</h4><ul><li>No new notifications</li></ul></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

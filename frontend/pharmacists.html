@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacists</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item active" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content fade-in">
+            <h2>Pharmacist List</h2>
+
+            <input type="text" id="pharmaSearch" class="search-box" placeholder="Search pharmacists...">
+
+            <div class="filter-chips" id="pharmaFilter">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="active">Active</button>
+                <button class="filter-chip" data-filter="blocked">Blocked</button>
+            </div>
+
+            <table id="pharmaTable">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr onclick="openModal('PHA001', 'Name: Rajesh M\nStatus: Active\nContact: +91 9876543210\nTotal Scans: 32')">
+                    <td>PHA001</td>
+                    <td>Rajesh M</td>
+                    <td class="status-active">Active</td>
+                </tr>
+
+                <tr onclick="openModal('PHA012', 'Name: Kavya S\nStatus: Active\nContact: +91 9876500123\nTotal Scans: 27')">
+                    <td>PHA012</td>
+                    <td>Kavya S</td>
+                    <td class="status-active">Active</td>
+                </tr>
+
+                <tr onclick="openModal('PHA021', 'Name: Arjun R\nStatus: Blocked\nContact: +91 9876512340\nReason: Too many failed scans')">
+                    <td>PHA021</td>
+                    <td>Arjun R</td>
+                    <td class="status-blocked">Blocked</td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+    <div id="notifyPanel" class="notify-panel"><h4>Notifications</h4><ul><li>No new notifications</li></ul></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

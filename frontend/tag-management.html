@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Tag Management - MedTag</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tag-management {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1200px) {
+            .tag-management {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #007bff;
+        }
+
+        .card-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-clear {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-clear:hover {
+            background: #e0e0e0;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .result-box.success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        .result-box.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .result-box.warning {
+            background: #fff3cd;
+            border-color: #ffeeba;
+            color: #856404;
+        }
+
+        .result-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .result-content {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .result-content p {
+            margin: 8px 0;
+        }
+
+        .tag-details {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            word-break: break-all;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+            margin-right: 6px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: #e7f3ff;
+            color: #004085;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <a class="menu-item active" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button id="apiTestBtn" class="api-test-btn">API Test</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content fade-in">
+
+            <h2>🏷️ NFC Tag Management</h2>
+            <p style="color: #666; margin-bottom: 30px;">Create new NFC tags and verify existing tags in the system</p>
+
+            <div class="tag-management">
+                <!-- CREATE TAG SECTION -->
+                <div class="card-section">
+                    <h3>➕ Create New Tag</h3>
+
+                    <div class="info-badge">Generate cryptographic keys automatically</div>
+
+                    <div class="form-group">
+                        <label>Batch ID</label>
+                        <input type="text" id="createBatchId" placeholder="e.g., BATCH-ABC123" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="date" id="createExpiry" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Drug Name</label>
+                        <input type="text" id="createDrugName" placeholder="e.g., Aspirin">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Manufacturer</label>
+                        <input type="text" id="createManufacturer" placeholder="e.g., Pharma Inc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="createNotes" placeholder="Any additional notes..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="createTagBtn">Create Tag</button>
+                        <button class="btn btn-clear" id="createClearBtn">Clear</button>
+                    </div>
+
+                    <div class="result-box" id="createResult">
+                        <h4>Tag Created Successfully!</h4>
+                        <div class="result-content" id="createResultContent"></div>
+                    </div>
+                </div>
+
+                <!-- CHECK TAG SECTION -->
+                <div class="card-section">
+                    <h3>✅ Check Tag Validity</h3>
+
+                    <div class="info-badge">Verify and authenticate NFC tags</div>
+
+                    <div class="form-group">
+                        <label>Tag ID (UTID)</label>
+                        <input type="text" id="checkTagId" placeholder="Paste the tag ID here (UUID format)">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Batch ID (Optional)</label>
+                        <input type="text" id="checkBatchId" placeholder="Leave blank to skip batch verification">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Public Key (Optional)</label>
+                        <textarea id="checkPublicKey" placeholder="Paste the public key for signature verification..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="checkTagBtn">Check Tag</button>
+                        <button class="btn btn-clear" id="checkClearBtn">Clear</button>
+                    </div>
+
+                    <div class="result-box" id="checkResult">
+                        <h4>Tag Verification Result</h4>
+                        <div class="result-content" id="checkResultContent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATISTICS SECTION -->
+            <div class="card-section" style="margin-top: 30px;">
+                <h3>📊 Tag Statistics</h3>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTagsCount">0</div>
+                        <div class="stat-label">Total Tags</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="validTagsCount">0</div>
+                        <div class="stat-label">Valid Tags</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="tag-management.js"></script>
+
+</body>
+</html>

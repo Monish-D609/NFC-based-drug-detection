@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item active" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content fade-in">
+
+            <h2>Drug Inventory</h2>
+
+            <input type="text" id="inventorySearch" class="search-box" placeholder="Search inventory...">
+
+            <div class="filter-chips" id="inventoryFilter">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="valid">Valid</button>
+                <button class="filter-chip" data-filter="expiring">Expiring Soon</button>
+                <button class="filter-chip" data-filter="expired">Expired</button>
+            </div>
+
+            <table id="inventoryTable">
+                <tr>
+                    <th>Drug ID</th>
+                    <th>Name</th>
+                    <th>Batch</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr onclick="openModal('LEV500', 'Name: Levipil 500\nBatch: B1234\nExpiry: 2027-01-05\nStatus: Valid')">
+                    <td>LEV500</td>
+                    <td>Levipil 500</td>
+                    <td>B1234</td>
+                    <td>2027-01-05</td>
+                    <td class="status-valid">Valid</td>
+                </tr>
+
+                <tr onclick="openModal('DO650', 'Name: Dolo 650\nBatch: D5678\nExpiry: 2025-03-15\nStatus: Expiring Soon')">
+                    <td>DO650</td>
+                    <td>Dolo 650</td>
+                    <td>D5678</td>
+                    <td>2025-03-15</td>
+                    <td class="status-expiring">Expiring Soon</td>
+                </tr>
+
+                <tr onclick="openModal('AMX250', 'Name: Amoxicillin 250\nBatch: A9999\nExpiry: 2023-09-10\nStatus: Expired')">
+                    <td>AMX250</td>
+                    <td>Amoxicillin 250</td>
+                    <td>A9999</td>
+                    <td>2023-09-10</td>
+                    <td class="status-expired">Expired</td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+    <div id="notifyPanel" class="notify-panel"><h4>Notifications</h4><ul><li>No new notifications</li></ul></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

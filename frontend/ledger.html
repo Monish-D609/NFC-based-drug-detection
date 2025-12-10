@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item active" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item" href="settings.html">⚙️ Settings</a>
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <!-- <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a> -->
+         <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content fade-in">
+
+            <h2>Blockchain Ledger</h2>
+
+            <input type="text" id="ledgerSearch" class="search-box" placeholder="Search ledger...">
+
+            <div class="filter-chips" id="ledgerFilter">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="success">Success</button>
+                <button class="filter-chip" data-filter="failed">Failed</button>
+            </div>
+
+            <table id="ledgerTable">
+                <tr>
+                    <th>Tx Hash</th>
+                    <th>Block</th>
+                    <th>Token ID</th>
+                    <th>Drug ID</th>
+                    <th>Pharmacist</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                </tr>
+
+                <tr onclick="openModal('Transaction Details', 'TxHash: 0xabc12345\nBlock: 402\nToken: TX1001\nDrug: LEV500\nPharmacist: PHA001\nStatus: Success\nTime: 11:10 AM')">
+                    <td>0xabc12345</td>
+                    <td>402</td>
+                    <td>TX1001</td>
+                    <td>LEV500</td>
+                    <td>PHA001</td>
+                    <td class="status-success">Success</td>
+                    <td>11:10 AM</td>
+                </tr>
+
+                <tr onclick="openModal('Transaction Details', 'TxHash: 0xxyz90876\nBlock: 403\nToken: TX1002\nDrug: LEV500\nPharmacist: PHA004\nStatus: Failed\nTime: 11:12 AM')">
+                    <td>0xxyz90876</td>
+                    <td>403</td>
+                    <td>TX1002</td>
+                    <td>LEV500</td>
+                    <td>PHA004</td>
+                    <td class="status-failed">Failed</td>
+                    <td>11:12 AM</td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+    <div id="notifyPanel" class="notify-panel"><h4>Notifications</h4><ul><li>No new notifications</li></ul></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

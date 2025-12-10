@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><h2>MedTag</h2></div>
+
+        <a class="menu-item" href="index.html">🏠 Dashboard</a>
+        <a class="menu-item" href="logs.html">📄 Verification Logs</a>
+        <a class="menu-item" href="ledger.html">🔗 Ledger Explorer</a>
+        <a class="menu-item" href="inventory.html">💊 Drug Inventory</a>
+        <a class="menu-item" href="pharmacists.html">👨‍⚕️ Pharmacists</a>
+        <a class="menu-item active" href="settings.html">⚙️ Settings</a>
+        <!-- <a class="menu-item" href="add_drug.html">🧪 Add Drug</a> -->
+        <a class="menu-item" href="add_pharmacist.html">➕ Add Pharmacist</a>
+        <a class="menu-item" href="tag-management.html">🏷️ Tag Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <button id="toggleBtn" class="toggle-btn">☰</button>
+            <input type="text" id="globalSearch" class="search-topbar" placeholder="Search...">
+
+            <div class="topbar-right">
+                <button id="notifyBtn" class="notify-btn">🔔</button>
+                <button id="darkModeBtn" class="dark-btn">🌙</button>
+                <button class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="content fade-in">
+
+            <h2>Profile Settings</h2>
+
+            <form class="settings-form">
+                <label>Name:</label>
+                <input type="text" id="profileName" placeholder="Admin User">
+
+                <label>Email:</label>
+                <input type="email" id="profileEmail" placeholder="admin@medtag.com">
+
+                <label>New Password:</label>
+                <input type="password" id="newPassword" placeholder="Enter new password">
+
+                <label>Profile Picture:</label>
+                <input type="file" id="profilePic">
+
+                <button type="button" id="saveSettings" class="submit-btn">Save</button>
+            </form>
+
+            <br><hr><br>
+
+            <h2>Verification Policies</h2>
+
+            <form class="settings-form">
+                <label>Token Expiry (Hours):</label>
+                <input type="number" id="tokenExpiry" placeholder="24">
+
+                <label>Maximum Failed Attempts:</label>
+                <input type="number" id="maxFails" placeholder="3">
+
+                <label>Blockchain Network:</label>
+                <select id="networkSelect">
+                    <option value="polygon">Polygon</option>
+                    <option value="hyperledger">Hyperledger</option>
+                    <option value="ethereum">Ethereum</option>
+                </select>
+
+                <button type="button" id="savePolicy" class="submit-btn">Save Policy</button>
+            </form>
+
+        </div>
+    </div>
+
+    <div id="notifyPanel" class="notify-panel"><h4>Notifications</h4><ul><li>No new notifications</li></ul></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
